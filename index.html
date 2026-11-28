@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Авто-Кейсы — бесплатная игра кейсов и гаражей</title>
+<meta name="description" content="Открывай кейсы, собирай редкие и золотые машины, улучшай их, гоняй и зарабатывай. Бесплатная мобильная игра. Скачай APK для Android.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3140;
+    --txt:#e6edf3; --mut:#8b949e; --money:#f5a623; --blue:#4aa8ff; --purple:#b45cff; --gold:#ffd75e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;overflow-x:hidden}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  .topbar{position:sticky;top:0;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-size:20px;font-weight:800}
+  .logo .em{font-size:24px}
+  nav a{margin-left:20px;font-size:14px;color:var(--mut);font-weight:700}
+  nav a:hover{color:var(--txt)}
+  .hero{position:relative;text-align:center;padding:64px 20px 40px;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 500px at 50% -10%,rgba(74,168,255,.25),transparent 60%),radial-gradient(900px 400px at 80% 10%,rgba(180,92,255,.18),transparent 60%)}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(30px,6vw,50px);font-weight:900;margin-bottom:14px;background:linear-gradient(90deg,var(--gold),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{max-width:620px;margin:0 auto 26px;font-size:17px;color:var(--mut)}
+  .hero img{width:100%;max-width:560px;border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);margin:8px auto 0}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;border:none;transition:transform .08s,filter .15s;margin:6px}
+  .btn:active{transform:scale(.96)}
+  .btn-lg{font-size:17px;padding:16px 30px}
+  .btn-android{background:linear-gradient(135deg,#4aa8ff,#2b6fd6);color:#fff;box-shadow:0 8px 24px rgba(43,111,214,.4)}
+  .btn-zip{background:linear-gradient(135deg,#f5a623,#c97f0e);color:#fff;box-shadow:0 8px 24px rgba(201,127,14,.35)}
+  .dl-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+  .note{font-size:13px;color:var(--mut);margin-top:12px}
+  section{padding:56px 0}
+  .badge{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:16px}
+  h2{font-size:clamp(22px,4vw,32px);font-weight:900;margin-bottom:12px}
+  .sub{color:var(--mut);max-width:640px;margin-bottom:26px}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .feat .em{font-size:30px}
+  .feat h3{font-size:16px;margin:10px 0 6px}
+  .feat p{font-size:13px;color:var(--mut)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:st}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+  .step::before{counter-increment:st;content:counter(st);position:absolute;top:14px;right:16px;font-size:28px;font-weight:900;color:rgba(74,168,255,.25)}
+  .step b{display:block;margin-bottom:6px;font-size:15px}
+  .step p{font-size:13px;color:var(--mut)}
+  .warn{background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.35);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--mut);margin-top:20px}
+  .warn b{color:var(--gold)}
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mut);font-size:13px}
+  .ver{color:var(--mut);font-size:12px;margin-top:6px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo"><span class="em">📦</span> Авто-Кейсы</div>
+    <nav>
+      <a href="#about">Об игре</a>
+      <a href="#feat">Фичи</a>
+      <a href="#install">Установка</a>
+      <a href="#download">Скачать</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">🎮 Бесплатно • Без интернета • Без рекламы</span>
+    <h1>Открывай кейсы.<br>Собирай лучшие машины.</h1>
+    <p>Открывай сотни кейсов, выбивай редкие, золотые и мифические машины, прокачивай их, отправляй в гонки и проходи сезоны. Игра разработана для Android.</p>
+    <div class="dl-row" id="top-dl">
+      <a class="btn btn-android btn-lg" href="apk/Авто-Кейсы.apk" download>📱 Скачать APK</a>
+      <a class="btn btn-zip btn-lg" href="apk/Авто-Кейсы.zip" download>🗜 ZIP-версия</a>
+    </div>
+    <div class="note">Версия 1.5+ • Размер ~2,5 МБ • Android 5.0+ · требуй установки из неизвестных источников</div>
+    <img src="hero-case.png" alt="Авто-Кейсы — превью">
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <span class="badge">📖 Об игре</span>
+    <h2>Кейсы, гараж и бесконечный дофамин</h2>
+    <p class="sub">Полностью офлайн-игра в жанре «кейсы»: покупаешь сундук — получаешь машину случайной редкости. Продай её за монеты, прокачай, отправь в гонки за пассивный доход, обменяй три машины на одну более редкую.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="em">📦</div><h3>21+ кейс</h3><p>От стартового до «Кейса Бесконечности» за 40 000 монет.</p></div>
+      <div class="feat"><div class="em">🏎️</div><h3>160+ машин</h3><p>Обычные, редкие, эпические, легендарные — и особые.</p></div>
+      <div class="feat"><div class="em">✨</div><h3>Золотые и мифические</h3><p>Редчайшие версии с бонусом к цене и особым свечением.</p></div>
+      <div class="feat"><div class="em">🏁</div><h3>Гонки</h3><p>Отправь машины в заезд — они приносят монеты каждую секунду.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="feat">
+  <div class="wrap">
+    <span class="badge">⚙️ Возможности</span>
+    <h2>Чем больше играешь — тем больше возможностей</h2>
+    <p class="sub">Постоянно обновляется: расписывание колоды механик, сезоны, события, косметика и погоня за редкими машинами.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="em">🎯</div><h3>Сезоны и коллекции</h3><p>50 шагов сезона, коллекции с бонусом, личный челлендж, кампания дня.</p></div>
+      <div class="feat"><div class="em">🎡</div><h3>Апгрейд-колесо</h3><p>Ставь машину, выбирай цель и крути колесо — выигрыш повышает цену.</p></div>
+      <div class="feat"><div class="em">🎰</div><h3>Мини-игры</h3><p>Угадай число, тапай за 10 сек, рулетка, очко 21 и другие — с наградами.</p></div>
+      <div class="feat"><div class="em">🧬</div><h3>Мутации и тюнинг</h3><p>Устанавливай детали в мастерской и улучшай машины сыворотками.</p></div>
+      <div class="feat"><div class="em">🌙</div><h3>Оффлайн-доход</h3><p>Даже закрыв игру, автокликер и гонки продолжают приносить монеты.</p></div>
+      <div class="feat"><div class="em">🎨</div><h3>Темы и косметика</h3><p>Смени оформление за монеты и звёзды из мини-игр.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <span class="badge">📲 Установка</span>
+    <h2>Как установить на Android</h2>
+    <div class="steps">
+      <div class="step"><b>1. Скачай APK</b><p>Нажми кнопку «Скачать APK» выше или в разделе ниже.</p></div>
+      <div class="step"><b>2. Разреши установку</b><p>При первом запуске Android спросит разрешение на «неизвестные источники» — согласись.</p></div>
+      <div class="step"><b>3. Установи и играй</b><p>Открой загруженный файл и нажми «Установить». Готово!</p></div>
+    </div>
+    <div class="warn"><b>⚠️ Важно:</b> игра полностью бесплатная и без рекламы. Устанавливая APK из этого сайта, ты получаешь чистую версию без вирусов. Если Android предупредит о неизвестном издателе — это нормально для любых APK, не из магазина Google Play.</div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap" style="text-align:center">
+    <span class="badge">⬇️ Скачать</span>
+    <h2>Загрузить игру</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Выбери удобный формат. ZIP — это тот же APK внутри архива, если браузер блокирует прямой APK.</p>
+    <div class="dl-row">
+      <a class="btn btn-android btn-lg" href="apk/Авто-Кейсы.apk" download>📱 Авто-Кейсы.apk</a>
+      <a class="btn btn-zip btn-lg" href="apk/Авто-Кейсы.zip" download>🗜 Авто-Кейсы.zip</a>
+    </div>
+    <p class="ver">Игра обновляется — заглядывай позже за новыми версиями.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>📦 Авто-Кейсы — фанатская офлайн-игра. Работает полностью на устройстве, интернет нужен только для облачного сохранения (по желанию).</p>
+    <p style="margin-top:8px">Игра распространяется бесплатно.</p>
+  </div>
+</footer>
+
+</body>
+</html>

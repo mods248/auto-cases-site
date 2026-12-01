@@ -4,56 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Мои игры — бесплатные офлайн-игры для Android</title>
-<meta name="description" content="Бесплатные мобильные игры: Авто-Кейсы, Садовый бастион, Зерно Жизни. Скачай APK для Android с одного сайта.">
+<meta name="description" content="Бесплатные мобильные игры: Авто-Кейсы, Садовый бастион, Зерно Жизни. Работают офлайн и без рекламы. Скачай APK для Android с одного сайта.">
 <style>
   :root{
-    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3140;
-    --txt:#e6edf3; --mut:#8b949e; --money:#f5a623; --blue:#4aa8ff; --purple:#b45cff; --gold:#ffd75e;
+    --bg:#0a0e16; --panel:#151b28; --panel2:#1d2436; --line:#2a3347;
+    --txt:#eaf0fa; --mut:#93a0b6; --money:#f5a623; --blue:#4aa8ff; --purple:#b45cff; --gold:#ffd75e; --green:#59c98a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;overflow-x:hidden}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
   a{color:var(--blue);text-decoration:none}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-  .topbar{position:sticky;top:0;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .topbar{position:sticky;top:0;background:rgba(10,14,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{font-size:20px;font-weight:800}
+  .logo{font-size:20px;font-weight:900;letter-spacing:.3px}
   .logo .em{font-size:24px}
-  nav a{margin-left:20px;font-size:14px;color:var(--mut);font-weight:700}
+  nav a{margin-left:20px;font-size:14px;color:var(--mut);font-weight:700;transition:color .15s}
   nav a:hover{color:var(--txt)}
-  .hero{position:relative;text-align:center;padding:60px 20px 36px;overflow:hidden}
-  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 500px at 50% -10%,rgba(74,168,255,.25),transparent 60%),radial-gradient(900px 400px at 80% 10%,rgba(180,92,255,.18),transparent 60%)}
+  .hero{position:relative;text-align:center;padding:72px 20px 44px;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:
+    radial-gradient(1200px 520px at 50% -10%,rgba(74,168,255,.28),transparent 60%),
+    radial-gradient(900px 420px at 85% 12%,rgba(180,92,255,.2),transparent 60%),
+    radial-gradient(700px 300px at 12% 30%,rgba(89,201,138,.12),transparent 60%)}
   .hero .wrap{position:relative}
-  .hero h1{font-size:clamp(28px,6vw,46px);font-weight:900;margin-bottom:14px;background:linear-gradient(90deg,var(--gold),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .hero p{max-width:620px;margin:0 auto 8px;font-size:17px;color:var(--mut)}
-  section{padding:44px 0}
-  h2{font-size:clamp(22px,4vw,32px);font-weight:900;margin-bottom:10px}
-  .sec-sub{color:var(--mut);max-width:640px;margin-bottom:26px}
-  .badge{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:14px}
-  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .game{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
-  .game:hover{transform:translateY(-3px);border-color:var(--blue)}
-  .game-thumb{position:relative;height:150px;display:flex;align-items:center;justify-content:center;font-size:70px;overflow:hidden}
-  .game-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .game-thumb .em{position:relative;text-shadow:0 6px 20px rgba(0,0,0,.6)}
-  .t1{background:radial-gradient(circle at 30% 30%, rgba(74,168,255,.5), rgba(13,17,23,.4) 70%)}
-  .t2{background:radial-gradient(circle at 30% 30%, rgba(120,180,120,.5), rgba(13,17,23,.4) 70%)}
-  .t3{background:radial-gradient(circle at 30% 30%, rgba(245,166,35,.5), rgba(13,17,23,.4) 70%)}
-  .game-body{padding:18px;display:flex;flex-direction:column;flex:1}
-  .game-body h3{font-size:19px;font-weight:900;margin-bottom:6px}
-  .game-body p{font-size:13.5px;color:var(--mut);flex:1;margin-bottom:14px}
-  .game-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
-  .tag.free{color:var(--gold);border-color:rgba(245,166,35,.4)}
+  .hero h1{font-size:clamp(30px,6vw,50px);font-weight:900;margin-bottom:16px;background:linear-gradient(90deg,var(--gold),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{max-width:640px;margin:0 auto 12px;font-size:17px;color:var(--mut)}
+  .hero .stats{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .hero .stat b{display:block;font-size:26px;font-weight:900;color:var(--gold)}
+  .hero .stat span{font-size:12px;color:var(--mut)}
+  section{padding:52px 0}
+  h2{font-size:clamp(24px,4vw,34px);font-weight:900;margin-bottom:10px;letter-spacing:.2px}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 34px}
+  .sec-sub{color:var(--mut);font-size:15px}
+  .badge{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:16px;letter-spacing:.4px}
+  .center{text-align:center}
+  /* карточки игр */
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .game{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative}
+  .game:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .game-thumb{position:relative;height:150px;display:flex;align-items:center;justify-content:center;font-size:74px;overflow:hidden}
+  .game-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,14,22,.7))}
+  .game-thumb .em{position:relative;z-index:2;text-shadow:0 8px 24px rgba(0,0,0,.6);animation:floaty 4s ease-in-out infinite}
+  .game:nth-child(2) .game-thumb .em{animation-delay:.8s}
+  .game:nth-child(3) .game-thumb .em{animation-delay:1.6s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .t1{background:radial-gradient(circle at 25% 25%, rgba(74,168,255,.55), rgba(10,14,22,.5) 75%)}
+  .t2{background:radial-gradient(circle at 25% 25%, rgba(89,201,138,.5), rgba(10,14,22,.5) 75%)}
+  .t3{background:radial-gradient(circle at 25% 25%, rgba(245,166,35,.5), rgba(10,14,22,.5) 75%)}
+  .game-body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .game-body h3{font-size:20px;font-weight:900;margin-bottom:8px}
+  .game-body .desc{font-size:13.5px;color:var(--mut);flex:1;margin-bottom:12px}
+  .game-body .features{list-style:none;margin:0 0 14px;padding:0}
+  .game-body .features li{font-size:12.5px;color:var(--mut);padding:4px 0 4px 24px;position:relative}
+  .game-body .features li::before{content:'✦';position:absolute;left:2px;color:var(--gold);font-size:12px}
+  .game-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .tag{font-size:11px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
+  .tag.free{color:var(--gold);border-color:rgba(245,166,35,.45)}
+  .tag.blue{color:var(--blue);border-color:rgba(74,168,255,.4)}
+  .tag.green{color:var(--green);border-color:rgba(89,201,138,.4)}
   .games-dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;border:none;transition:transform .08s,filter .15s;color:#fff}
-  .btn:active{transform:scale(.96)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;border:none;transition:transform .08s,filter .18s;color:#fff}
+  .btn:active{transform:scale(.95)}
   .btn-android{background:linear-gradient(135deg,#4aa8ff,#2b6fd6);box-shadow:0 6px 18px rgba(43,111,214,.35)}
+  .btn-android:hover{filter:brightness(1.08)}
   .btn-zip{background:linear-gradient(135deg,#f5a623,#c97f0e);box-shadow:0 6px 18px rgba(201,127,14,.3)}
-  .btn-ghost{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
-  .size{font-size:12px;color:var(--mut);margin-top:8px}
-  .note{font-size:13px;color:var(--mut);text-align:center;margin-top:26px}
-  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--mut);font-size:13px}
+  .btn-zip:hover{filter:brightness(1.08)}
+  .size{font-size:12px;color:var(--mut);margin-top:10px}
+  /* преимущества */
+  .props{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .prop{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .15s,transform .15s}
+  .prop:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .prop .em{font-size:30px;margin-bottom:10px}
+  .prop b{display:block;font-size:15px;margin-bottom:6px}
+  .prop p{font-size:13px;color:var(--mut)}
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  details summary{cursor:pointer;font-weight:800;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details summary::after{content:'＋';font-size:18px;color:var(--blue);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{font-size:13.5px;color:var(--mut);margin-top:10px}
+  .cta{text-align:center;background:linear-gradient(135deg,rgba(74,168,255,.12),rgba(180,92,255,.1));border:1px solid var(--line);border-radius:20px;padding:38px 24px}
+  .cta h3{font-size:24px;font-weight:900;margin-bottom:10px}
+  .cta p{color:var(--mut);margin-bottom:20px}
+  .note{font-size:13px;color:var(--mut);text-align:center;margin-top:24px}
+  footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:var(--mut);font-size:13px}
+  footer a{margin:0 10px}
 </style>
 </head>
 <body>
@@ -63,7 +99,9 @@
     <div class="logo"><span class="em">🎮</span> Мои игры</div>
     <nav>
       <a href="#games">Игры</a>
-      <a href="#about">О разработчике</a>
+      <a href="#why">Почему мы</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Скачать</a>
     </nav>
   </div>
 </div>
@@ -72,21 +110,38 @@
   <div class="wrap">
     <span class="badge">🎮 Бесплатно • Офлайн • Без рекламы</span>
     <h1>Бесплатные игры для Android</h1>
-    <p>Все мои игры в одном месте. Выбирай, качай APK и играй без интернета.</p>
+    <p>Все мои игры в одном месте. Выбирай, качай APK и играй без интернета — без рекламы, без покупок, без ограничений.</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>игры</span></div>
+      <div class="stat"><b>100%</b><span>офлайн</span></div>
+      <div class="stat"><b>0 ₽</b><span>всегда</span></div>
+      <div class="stat"><b>0</b><span>рекламы</span></div>
+    </div>
   </div>
 </header>
 
 <section id="games">
   <div class="wrap">
-    <span class="badge">⬇️ Наши игры</span>
+    <div class="sec-head">
+      <span class="badge">⬇️ Наши игры</span>
+      <h2>Выбирай свою игру</h2>
+      <p class="sec-sub">Каждая игра полностью самодостаточна — устанавливается за пару секунд и работает без интернета.</p>
+    </div>
     <div class="games">
 
       <div class="game">
         <div class="game-thumb t1"><span class="em">🚗</span></div>
         <div class="game-body">
           <h3>Авто-Кейсы</h3>
-          <p>Открывай кейсы, собирай редкие, золотые и мифические машины, прокачивай их и отправляй в гонки. Сезоны, перерождения и многое другое.</p>
-          <div class="game-tags"><span class="tag free">🆓 Бесплатно</span><span class="tag">Офлайн</span><span class="tag">~2,5 МБ</span></div>
+          <p class="desc">Открывай сотни кейсов и собирай машин мечты! Экономическая игра с бесконечным дофамином: редкие машины, прокачка, гонки и перерождения.</p>
+          <ul class="features">
+            <li>160+ машин: от жигулей до мифических и золотых</li>
+            <li>5 редкостей, золотые, мифические и супер-машины</li>
+            <li>Кейсы, кликер, гонки, 8 мини-игр, сезон и лига</li>
+            <li>Крафт, перерождения и сетевой обмен между игроками</li>
+            <li>Автосохранение и продвинутый профиль</li>
+          </ul>
+          <div class="game-tags"><span class="tag free">🆓 Бесплатно</span><span class="tag blue">Экономика</span><span class="tag green">Офлайн</span><span class="tag">~2,5 МБ</span></div>
           <div class="games-dl">
             <a class="btn btn-android" href="apk/Авто-Кейсы.apk" download>📱 Скачать APK</a>
             <a class="btn btn-zip" href="apk/Авто-Кейсы.zip" download>🗜 ZIP</a>
@@ -98,8 +153,15 @@
         <div class="game-thumb t2"><span class="em">🌻</span></div>
         <div class="game-body">
           <h3>Садовый бастион</h3>
-          <p>Защити свой сад от нашествия врагов! Расставляй башни, улучшай оборону и отражай волны атакующих. Увлекательная Tower Defense стратегия.</p>
-          <div class="game-tags"><span class="tag free">🆓 Бесплатно</span><span class="tag">Офлайн</span><span class="tag">~2,5 МБ</span></div>
+          <p class="desc">Защити свой сад от нашествия врагов! Расставляй башни, улучшай оборону и отражай одну волну за другой. Уютная и напряжённая Tower Defense стратегия.</p>
+          <ul class="features">
+            <li>Полевая оборона с несколькими типами башен</li>
+            <li>Накапливай ресурсы и улучшай постройки</li>
+            <li>Растущая сложность — каждая волна сильнее</li>
+            <li>Атмосферная графика и спокойный стиль</li>
+            <li>Идеально для коротких партий по пути</li>
+          </ul>
+          <div class="game-tags"><span class="tag free">🆓 Бесплатно</span><span class="tag blue">Стратегия</span><span class="tag green">Офлайн</span><span class="tag">~2,5 МБ</span></div>
           <div class="games-dl">
             <a class="btn btn-android" href="tower/Sadoviy-Bastion.apk" download>📱 Скачать APK</a>
             <a class="btn btn-zip" href="tower/Sadoviy-Bastion.zip" download>🗜 ZIP</a>
@@ -111,8 +173,15 @@
         <div class="game-thumb t3"><span class="em">🌾</span></div>
         <div class="game-body">
           <h3>Зерно Жизни</h3>
-          <p>Выращивай урожай, развивай ферму и экономь ресурсы. Уютная экономическая игра о жизни фермера.</p>
-          <div class="game-tags"><span class="tag free">🆓 Бесплатно</span><span class="tag">Офлайн</span><span class="tag">~0,3 МБ</span></div>
+          <p class="desc">Выращивай урожай, развивай ферму и грамотно распоряжайся ресурсами. Уютная экономическая игра о спокойной жизни фермера.</p>
+          <ul class="features">
+            <li>Сажай, расти и собирай разные культуры</li>
+            <li>Развивай ферму и улучшай свои владения</li>
+            <li>Экономь ресурсы и строй большое хозяйство</li>
+            <li>Расслабляющий темп для ежедневных сессий</li>
+            <li>Микроскопический размер — почти ничего не весит</li>
+          </ul>
+          <div class="game-tags"><span class="tag free">🆓 Бесплатно</span><span class="tag blue">Экономика</span><span class="tag green">Офлайн</span><span class="tag">~0,3 МБ</span></div>
           <div class="games-dl">
             <a class="btn btn-android" href="zerno/Zerno-Zhizni.apk" download>📱 Скачать APK</a>
             <a class="btn btn-zip" href="zerno/Zerno-Zhizni.zip" download>🗜 ZIP</a>
@@ -121,23 +190,80 @@
       </div>
 
     </div>
-    <div class="note">Все игры бесплатные, работают офлайн и без рекламы. Для установки APK разреши «неизвестные источники» на Android.</div>
   </div>
 </section>
 
-<section id="about">
+<section id="why">
   <div class="wrap">
-    <span class="badge">👨‍💻 О разработчике</span>
-    <h2>Один сайт — все мои игры</h2>
-    <p class="sec-sub">Здесь собраны все мои игры. Обновления появляются автоматически — заглядывай позже за новыми версиями и новыми проектами.</p>
-    <div class="note">Игры распространяются бесплатно.</div>
+    <div class="sec-head">
+      <span class="badge">💡 Почему эти игры</span>
+      <h2>Игры, в которые хочется возвращаться</h2>
+      <p class="sec-sub">Я делаю игры, в которые играю сам: без рекламы, без навязчивых покупок, только удовольствие от процесса.</p>
+    </div>
+    <div class="props">
+      <div class="prop"><div class="em">🛜</div><b>Полный офлайн</b><p>Игра устанавливается один раз и работает без интернета где угодно: в метро, в поездке, в самолёте.</p></div>
+      <div class="prop"><div class="em">🚫</div><b>Никакой рекламы</b><p>Ни баннеров, ни роликов, ни «смотреть рекламу за монеты». Просто честная игра.</p></div>
+      <div class="prop"><div class="em">💾</div><b>Маленький размер</b><p>От 0,3 до 2,5 МБ — устанавливается мгновенно и почти не занимает память телефона.</p></div>
+      <div class="prop"><div class="em">🎈</div><b>Бесплатно навсегда</b><p>Ни внутренних покупок, ни доната. Все механики открыты сразу и полностью.</p></div>
+      <div class="prop"><div class="em">🔒</div><b>Безопасно</b><p>Чистые установочные файлы без вирусов. Проверяемые и честные APK.</p></div>
+      <div class="prop"><div class="em">🔄</div><b>Регулярные обновления</b><p>Игры постоянно получают новые функции, балансировку и контент.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge">❓ Частые вопросы</span>
+      <h2>Вопросы и ответы</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Почему игры бесплатные?</summary>
+        <p>Это мои авторские проекты, сделанные с любовью. Я не хочу зарабатывать на рекламе или продавать внутриигровые механики — мне важнее, чтобы в игры было приятно играть. Некоторые игры остаются полностью офлайн, некоторые получают сетевые функции (например, обмен предметами между игроками в Авто-Кейсах).</p>
+      </details>
+      <details>
+        <summary>Как установить APK на Android?</summary>
+        <p>Скачайте файл, откройте его на телефоне, разрешите установку из «неизвестных источников», когда Android об этом попросит, и нажмите «Установить». Это стандартная процедура для любых APK, не из Google Play. Файлы безопасны и не содержат вирусов.</p>
+      </details>
+      <details>
+        <summary>Что делать, если установка не проходит?</summary>
+        <p>Убедитесь, что разрешили установку из неизвестных источников (Настройки → Безопасность → Установка из неизвестных источников). Если файл скачался частично — удалите и скачайте заново. Также можно попробовать ZIP-версию: это тот же APK внутри архива, который некоторые браузеры скачивают надёжнее.</p>
+      </details>
+      <details>
+        <summary>Игры сохраняют прогресс между запусками?</summary>
+        <p>Да, все игры автоматически сохраняют прогресс на устройстве. Для Авто-Кейсов доступно и облачное сохранение, если включить вход в аккаунт. Если файл игры скачан обновлённой версией, старый прогресс сохраняется.</p>
+      </details>
+      <details>
+        <summary>Планируются ли новые игры?</summary>
+        <p>Обязательно. Коллекция постоянно пополняется — заглядывайте на сайт: новые проекты появляются здесь, на главной странице.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="cta">
+      <h3>Готов начать играть?</h3>
+      <p>Скачай любую игру бесплатно — и погружайся в офлайн-вселенные.</p>
+      <div class="games-dl" style="justify-content:center">
+        <a class="btn btn-android" href="apk/Авто-Кейсы.apk" download>🚗 Авто-Кейсы</a>
+        <a class="btn btn-android" href="tower/Sadoviy-Bastion.apk" download>🌻 Садовый бастион</a>
+        <a class="btn btn-android" href="zerno/Zerno-Zhizni.apk" download>🌾 Зерно Жизни</a>
+      </div>
+      <div class="note">Все игры работают офлайн и без рекламы. При установке APK разреши «неизвестные источники».</div>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p>🎮 Мои игры — коллекция бесплатных офлайн-игр для Android.</p>
-    <p style="margin-top:8px">Работает полностью на устройстве, интернет нужен только для скачивания.</p>
+    <p style="margin-top:8px">Игры распространяются полностью бесплатно. Интернет нужен только для их скачивания.</p>
+    <p style="margin-top:10px">
+      <a href="#games">Игры</a> · <a href="#why">Почему мы</a> · <a href="#faq">FAQ</a>
+    </p>
   </div>
 </footer>
 

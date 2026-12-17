@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -336,6 +336,11 @@
         <div class="info"><div class="name">Автопрестиж</div><div class="desc">Сам перерождается, когда на поле есть шар 40+ ур.</div><div class="now" id="set-autop">Выкл</div></div>
         <button class="buy" id="btn-toggle-autop">Вкл/Выкл</button>
       </div>
+      <div class="upg" id="autoupg-row" style="display:none;">
+        <div class="ic">🤖</div>
+        <div class="info"><div class="name">Авто-прокачка</div><div class="desc">Сама покупает шары и прокачки, когда есть монеты. Требует прокачку «Авто» ур.1+.</div><div class="now" id="set-autoupg">Выкл</div></div>
+        <button class="buy" id="btn-toggle-autoupg">Вкл/Выкл</button>
+      </div>
       <div class="merge-note" id="pr-extra" style="margin-top:8px;"></div>
       <div class="shop-title" style="margin-top:16px;">🎨 Тема поля</div>
       <div class="row" id="theme-row">
@@ -474,7 +479,7 @@ function loadSave(){
   save.reduceMotion=save.reduceMotion??false; save.light=save.light??false;
   save.tickets=save.tickets??5; save.ticketAt=save.ticketAt??Date.now();
   save.bank=save.bank??0; save.bankAt=save.bankAt??Date.now();
-  save.autoP=save.autoP??false; save.lastPrestige=save.lastPrestige??0;
+  save.autoP=save.autoP??false; save.autoUpg=save.autoUpg??false; save.lastPrestige=save.lastPrestige??0;
   for(const k of ['clicks','scrapEarned','chests','questsDone','mgPlayed','crafts','crits','frenzies','bosses','meteors','petFed','maxCombo','dailyClaims','specialMerges']) if(save.stats[k]===undefined) save.stats[k]=0;
   if(save.stats.mgBest===undefined) save.stats.mgBest={date:'',score:0};
 }
@@ -494,6 +499,7 @@ function barrelPriceNow(){ return priceNow(barrelPrice(save.bought)); }
 function upgCostNow(id){ return priceNow(upgCost(id)); }
 function tryAutoBuy(){
   if(save.upg.auto<1) return;
+  if(save.autoUpg!==true) return;   // авто-прокачка выключена — не покупаем
   const empt=save.grid.map((v,i)=>v==null?i:-1).filter(i=>i>=0);
   if(empt.length===0) return;               // нет места
   const pr=barrelPriceNow();
@@ -561,8 +567,8 @@ function renderGoal(){
   if(pair>0){ el.innerHTML='🎯 Слей <b>Ур.'+pair+'</b> ×2 → <b>Ур.'+(pair+1)+'</b> · доход <b>+'+fmt(Math.pow(2,pair))+'/с</b>'; }
   else { el.innerHTML='🎯 Поле без пар — купи шар или используй ＋'; }
 }
-function upgCost(id){ return Math.ceil({income:20,speed:25,luck:45,offline:30,calc:40,auto:60,merge:80}[id]*Math.pow(id==='luck'?2:(id==='auto'?1.9:(id==='merge'?1.6:1.5)),L(id))); }
-const UPG_MAX={income:20,speed:20,luck:10,offline:12,calc:1,auto:5,merge:5};
+function upgCost(id){ return Math.ceil({income:30,speed:35,luck:60,offline:45,calc:55,auto:80,merge:110}[id]*Math.pow(id==='luck'?2:(id==='auto'?1.95:(id==='merge'?1.7:1.55)),L(id))); }
+const UPG_MAX={income:40,speed:30,luck:15,offline:20,calc:1,auto:10,merge:10};
 function mergeRefund(lv){ const fert=(boosts&&boosts.earn>0)?2:1; return Math.floor(lv*2*(1+L('luck')*0.05)*fert); }
 
 const fmt=n=>{ n=Math.max(0,Math.floor(n)); if(n>=1e12)return(n/1e12).toFixed(1)+'T'; if(n>=1e9)return(n/1e9).toFixed(1)+'B'; if(n>=1e6)return(n/1e6).toFixed(1)+'M'; if(n>=1e3)return(n/1e3).toFixed(1)+'K'; return ''+n; };
@@ -585,8 +591,8 @@ let wheelAcc=0; // тик колеса фортуны
 let saleAcc=0;  // триггер распродажи
 let jumpT=0;   // глобальное время отскоков (все шары синхронно)
 let addLvl=1;  // уровень добавляемого шара (прокачивается кнопками −/+ у «＋»)
-const ADD_LVL_MAX=10;
-function addLevelPrice(lv){ return Math.round(barrelPriceNow()*Math.pow(2, ((lv||addLvl)-1))); }
+const ADD_LVL_MAX=30;
+function addLevelPrice(lv){ return Math.round(barrelPriceNow()*Math.pow(2.35, ((lv||addLvl)-1))); }
 function changeAddLvl(d){ addLvl=Math.max(1,Math.min(ADD_LVL_MAX,addLvl+d)); updateAddPrice(); }
 
 // период отскока: базово медленно (1.1с), прокачка «Скорость» ускоряет, буст тоже
@@ -614,8 +620,8 @@ function bounceInterval(){
 }
 // доход за одно касание стенки (без учёта бустера ×3)
 function bounceGain(){
-  const mult=(1+L('income')*0.6 + ((save.perks&&save.perks.income)||0)*0.1) * (1+((save.tech&&save.tech.income)||0)*0.05) * (1+petBonus()) * weekendMult() * holidayMult();
-  let pts=0; for(const lv of save.grid) if(lv) pts+=Math.pow(2,lv-1);
+  const mult=(1+L('income')*0.45 + ((save.perks&&save.perks.income)||0)*08) * (1+((save.tech&&save.tech.income)||0)*0.04) * (1+petBonus()) * weekendMult() * holidayMult();
+  let pts=0; for(const lv of save.grid) if(lv) pts+=Math.pow(1.6,lv-1);
   return pts*mult*(save.prestige+1);
 }
 // начисление валюты при касании стенки
@@ -1012,7 +1018,9 @@ function renderStats(){
   const so=document.getElementById('set-motion'); if(so) so.textContent=save.reduceMotion?'Вкл':'Выкл';
   const sl=document.getElementById('set-light'); if(sl) sl.textContent=save.light?'Вкл':'Выкл';
   const sa=document.getElementById('set-autop'); if(sa) sa.textContent=save.autoP?'Вкл':'Выкл';
+const au=document.getElementById('set-autoupg'); if(au) au.textContent=save.autoUpg?'Вкл':'Выкл';
   const ar=document.getElementById('autop-row'); if(ar) ar.style.display=(save.stats.prestiges>=1)?'':'none';
+const aur=document.getElementById('autoupg-row'); if(aur) aur.style.display=(save.stats.prestiges>=1)?'':'none';
   const pe=document.getElementById('pr-extra'); if(pe) pe.textContent='Доп. прыгающих монет: +'+extraBouncers().length+' (откр. на престиже 2 и 5)';
   updateSoundButton();
   renderAchievements();
@@ -2493,6 +2501,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   if(document.getElementById('btn-toggle-motion')) document.getElementById('btn-toggle-motion').onclick=()=>{ save.reduceMotion=!save.reduceMotion; document.body.classList.toggle('reduce', !!save.reduceMotion); store(); renderStats(); };
   if(document.getElementById('btn-toggle-light')) document.getElementById('btn-toggle-light').onclick=()=>{ save.light=!save.light; document.body.classList.toggle('light', !!save.light); store(); renderStats(); };
   if(document.getElementById('btn-toggle-autop')) document.getElementById('btn-toggle-autop').onclick=()=>{ save.autoP=!save.autoP; store(); renderStats(); toast(save.autoP?'♻️ Автопрестиж включён':'Автопрестиж выключен'); };
+if(document.getElementById('btn-toggle-autoupg')) document.getElementById('btn-toggle-autoupg').onclick=()=>{ save.autoUpg=!save.autoUpg; store(); renderStats(); toast(save.autoUpg?'🤖 Авто-прокачка включена':'🤖 Выключена'); };
   // собрать коллекцию с текущего поля
   (save.grid||[]).forEach(lv=>{ if(lv) markSeen(lv); });
   // новые системы
